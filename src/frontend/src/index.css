@@ -1,0 +1,167 @@
+@font-face {
+  font-family: "Fraunces";
+  src: url("/assets/fonts/Fraunces.woff2") format("woff2");
+  font-weight: 100 900;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Figtree";
+  src: url("/assets/fonts/Figtree.woff2") format("woff2");
+  font-weight: 300 900;
+  font-style: normal;
+  font-display: swap;
+}
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    /* Northern Sky Aura -- deep midnight blues, aurora greens, crisp whites */
+    --background: 0.14 0.04 240;
+    --foreground: 0.96 0.02 200;
+    --card: 0.16 0.05 245;
+    --card-foreground: 0.96 0.02 200;
+    --popover: 0.18 0.05 245;
+    --popover-foreground: 0.96 0.02 200;
+    --primary: 0.72 0.18 165;
+    --primary-foreground: 0.1 0.03 240;
+    --secondary: 0.24 0.06 240;
+    --secondary-foreground: 0.9 0.03 200;
+    --muted: 0.22 0.05 240;
+    --muted-foreground: 0.72 0.05 210;
+    --accent: 0.62 0.2 290;
+    --accent-foreground: 0.96 0.02 200;
+    --destructive: 0.58 0.22 27;
+    --destructive-foreground: 0.98 0.01 27;
+    --border: 0.3 0.06 240;
+    --input: 0.28 0.06 240;
+    --ring: 0.72 0.18 165;
+    --radius: 0.875rem;
+    --chart-1: 0.72 0.18 165;
+    --chart-2: 0.62 0.2 290;
+    --chart-3: 0.65 0.15 200;
+    --chart-4: 0.68 0.16 130;
+    --chart-5: 0.58 0.22 27;
+    --sidebar: 0.12 0.04 245;
+    --sidebar-foreground: 0.94 0.02 200;
+    --sidebar-primary: 0.72 0.18 165;
+    --sidebar-primary-foreground: 0.1 0.03 240;
+    --sidebar-accent: 0.22 0.06 245;
+    --sidebar-accent-foreground: 0.9 0.03 200;
+    --sidebar-border: 0.28 0.06 240;
+    --sidebar-ring: 0.72 0.18 165;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+  body {
+    @apply bg-background text-foreground font-body;
+    font-feature-settings: "rlig" 1, "calt" 1;
+  }
+  h1,
+  h2,
+  h3,
+  h4 {
+    @apply font-display;
+  }
+}
+
+@layer components {
+  .glass-panel {
+    background: oklch(0.14 0.05 240 / 0.78);
+    backdrop-filter: blur(24px);
+    -webkit-backdrop-filter: blur(24px);
+    border: 1px solid oklch(0.65 0.15 180 / 0.3);
+    box-shadow: 0 8px 32px oklch(0.08 0.04 240 / 0.5), 0 2px 8px
+      oklch(0.08 0.04 240 / 0.3);
+  }
+
+  .glass-sidebar {
+    background: oklch(0.11 0.04 245 / 0.88);
+    backdrop-filter: blur(32px);
+    -webkit-backdrop-filter: blur(32px);
+    border-right: 1px solid oklch(0.65 0.15 180 / 0.2);
+    box-shadow: 2px 0 16px oklch(0.06 0.03 240 / 0.4);
+  }
+
+  .glass-bottom-nav {
+    background: oklch(0.12 0.04 245 / 0.92);
+    backdrop-filter: blur(24px);
+    -webkit-backdrop-filter: blur(24px);
+    border-top: 1px solid oklch(0.65 0.15 180 / 0.2);
+  }
+
+  .glass-card {
+    background: oklch(0.16 0.05 242 / 0.72);
+    backdrop-filter: blur(16px);
+    -webkit-backdrop-filter: blur(16px);
+    border: 1px solid oklch(0.65 0.15 180 / 0.25);
+    box-shadow: 0 4px 16px oklch(0.06 0.03 240 / 0.35);
+  }
+}
+
+@keyframes breathe-expand {
+  0%,
+  100% {
+    transform: scale(1);
+    opacity: 0.6;
+  }
+  50% {
+    transform: scale(1.45);
+    opacity: 1;
+  }
+}
+
+@keyframes breathe-glow {
+  0%,
+  100% {
+    box-shadow: 0 0 20px oklch(0.72 0.18 165 / 0.3);
+  }
+  50% {
+    box-shadow: 0 0 60px oklch(0.72 0.18 165 / 0.7), 0 0 100px
+      oklch(0.62 0.2 290 / 0.3);
+  }
+}
+
+@keyframes float-up {
+  0% {
+    transform: translateY(8px);
+    opacity: 0;
+  }
+  100% {
+    transform: translateY(0);
+    opacity: 1;
+  }
+}
+
+.breathing-circle {
+  animation: breathe-expand 4s ease-in-out infinite, breathe-glow 4s ease-in-out
+    infinite;
+}
+
+.float-in {
+  animation: float-up 0.5s ease-out forwards;
+}
+
+.stagger-1 {
+  animation-delay: 0.05s;
+}
+.stagger-2 {
+  animation-delay: 0.1s;
+}
+.stagger-3 {
+  animation-delay: 0.15s;
+}
+.stagger-4 {
+  animation-delay: 0.2s;
+}
+.stagger-5 {
+  animation-delay: 0.25s;
+}
